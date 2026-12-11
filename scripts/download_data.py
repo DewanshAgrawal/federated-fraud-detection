@@ -1,6 +1,6 @@
 """Download the public credit-card fraud dataset (ULB, Kaggle "creditcardfraud") to data/creditcard.csv.
 
-The original lives on Kaggle (needs a login). This script uses a public GitHub mirror of the
+The original lives on Kaggle: https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud (needs a login). This script uses a public GitHub mirror of the
 same file and checks it: 284,807 transactions, 492 frauds.
 """
 import urllib.request

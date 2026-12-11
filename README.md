@@ -6,7 +6,7 @@ Banks see different slices of fraud, but they can't pool customer transactions. 
 2. How close does federated training get to the (not allowed) option of pooling all the data?
 3. What does adding **differential privacy** to the updates cost in accuracy?
 
-Built with [Flower](https://flower.ai) and PyTorch, on the public credit-card fraud dataset (284,807 card transactions, 492 frauds, 0.17%).
+Built with [Flower](https://flower.ai) and PyTorch, on the public [Credit Card Fraud Detection dataset](https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud) from Kaggle (284,807 card transactions, 492 frauds, 0.17%).
 
 ## Results
 
@@ -64,12 +64,17 @@ Light noise is almost free. From 0.5 upwards, training becomes unstable and some
 - **Choosing the alert threshold without sharing data:** each bank reports only how many true positives, false positives and false negatives it would get at 99 candidate thresholds on its validation set. The server sums the counts and picks the threshold with the best F1. A test checks that summed counts equal pooled counts.
 - **Training** (`fedfraud/federated.py`): Flower's simulation engine runs the five banks as `ClientApp`s. FedProx adds the proximal term to each bank's local loss.
 
+## Dataset
+
+[Credit Card Fraud Detection](https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud) on Kaggle, published by the Machine Learning Group at ULB (Université Libre de Bruxelles). It holds two days of European card transactions from September 2013. Features V1 to V28 are anonymised PCA components, plus `Time`, `Amount` and the `Class` label (1 = fraud). It's released under the Open Database License (DbCL v1.0). The CSV is not stored in this repo.
+
 ## Run it
 
 ```bash
 pip install torch --index-url https://download.pytorch.org/whl/cpu   # CPU is enough
 pip install -r requirements.txt
 python scripts/download_data.py        # about 100 MB, checks row and fraud counts
+                                       # (or download creditcard.csv from Kaggle into data/)
 python scripts/run_experiments.py      # about 10 minutes on 4 CPU cores, writes results/
 python scripts/make_plots.py
 python -m pytest -q                    # unit tests plus a 5-round Flower simulation
